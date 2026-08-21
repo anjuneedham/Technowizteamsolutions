@@ -45,25 +45,29 @@ const GUIDES = {
   }
 };
 
-export default async (request) => {
+/* CommonJS on purpose. This file has no package.json declaring
+   "type": "module" beside it, so `export default` would fail to bundle and take
+   the whole deploy down with it — static pages included. If you switch to the
+   newer function API (`export default async (request) => {}`), rename this file
+   to send-blueprint.mjs at the same time. */
+exports.handler = async function (event) {
   // TODO: remove this guard once the provider above is configured.
-  return new Response(
-    JSON.stringify({ ok: false, reason: 'send-blueprint is a stub and is not enabled' }),
-    { status: 501, headers: { 'content-type': 'application/json' } }
-  );
-
-  /* eslint-disable no-unreachable */
+  return {
+    statusCode: 501,
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ ok: false, reason: 'send-blueprint is a stub and is not enabled' })
+  };
 
   // --- The shape the real implementation would take -------------------------
   //
-  // const payload = await request.json();
+  // const payload = JSON.parse(event.body);
   // const data = payload.payload ? payload.payload.data : payload;  // Netlify wraps it
   // const email = data.email || data['social-to-sale-email'] || data['digital-sovereignty-email'];
   // const name  = data.name  || data['social-to-sale-name']  || data['digital-sovereignty-name'] || 'there';
   // const guide = GUIDES[data.guideKey] || GUIDES['social-to-sale'];
   //
   // if (!email) {
-  //   return new Response(JSON.stringify({ ok: false, reason: 'no email in submission' }), { status: 400 });
+  //   return { statusCode: 400, body: JSON.stringify({ ok: false, reason: 'no email in submission' }) };
   // }
   //
   // const res = await fetch('https://api.your-email-provider.com/v1/send', {
@@ -91,5 +95,5 @@ export default async (request) => {
   //   })
   // });
   //
-  // return new Response(JSON.stringify({ ok: res.ok }), { status: res.ok ? 200 : 502 });
+  // return { statusCode: res.ok ? 200 : 502, body: JSON.stringify({ ok: res.ok }) };
 };
