@@ -1,0 +1,6 @@
+# Nothing here is required to build or deploy the site — there is no build step.
+.DS_Store
+Thumbs.db
+node_modules/
+.netlify/
+*.log

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thanks/
+Disallow: /thanks-booking/
+
+Sitemap: https://www.technowizteamsolutions.com/sitemap.xml
